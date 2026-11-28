@@ -1,0 +1,32 @@
+name: PROP-VOA / GCAS / DHN-LAT spec modules
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "prop_voa.py"
+      - "graph_casimir.py"
+      - "dhn_lattice_kink.py"
+      - "tests/test_prop_voa.py"
+      - "tests/test_graph_casimir.py"
+      - "tests/test_dhn_lattice_kink.py"
+      - "docs/specs/**"
+      - ".github/workflows/prop-specs.yml"
+  push:
+    branches: [research/prop-voa-gcas-dhn-specs-v0]
+  workflow_dispatch:
+
+# Machinery tests only. The registered runs (python <module>.py --authorized)
+# are gated on Lucas's go-ahead and are deliberately not part of CI.
+jobs:
+  machinery-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest numpy
+      - name: Run spec-module machinery tests
+        run: python -m pytest -q tests/test_prop_voa.py tests/test_graph_casimir.py tests/test_dhn_lattice_kink.py
