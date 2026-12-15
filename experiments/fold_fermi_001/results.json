@@ -1,0 +1,15 @@
+{
+  "exact_eye_identities": 3003,
+  "exact_roundtrips": 1001,
+  "fibers": 501,
+  "float_checks": 24828,
+  "invalid_controls": 8,
+  "paired_fibers": 500,
+  "phi_only_max_success": 501,
+  "phi_only_total": 1001,
+  "singleton_fibers": 1,
+  "states": 1001,
+  "status": "PASS",
+  "wrong_bit_complements": 1000,
+  "zero_temperature_checks": 3
+}
